@@ -20,7 +20,10 @@
 //   original, scaled by the fixed bloom or by the spread scale) and ConvictionCamera.ini [Default]
 //   reticle / reticlePos.
 //
-// [FOV] - ConvictionCamera*.ini FOV keys (base FOV, aim zoom, scope, split screen).
+// [FOV] - ConvictionCamera*.ini FOV keys (base FOV, aim zoom, scope, split screen), plus FOVFactor:
+//   an entry hook on the camera mode step 0x5B32D0 (thiscall(camera)) that, after the original
+//   wrote camera+0x2C (FOV), scales it while the mode entity (camera+0x28; vt+0xB4 = type, vt+0xB0
+//   = mode id) is a gameplay mode (type 2) in kFovModes. View only, not sim input.
 //
 // INI keys are changed as the game reads the file: a chained hook on FConfigFile::Read (0x43E7B0),
 // the same mechanism as ConvictionINI and ConvictionMaxQuality (notes\ini-overrides.md). Values
@@ -98,6 +101,7 @@ struct Config {
     double aimZoom = 0;         // percent of the retail aim zoom; < 0 = leave
     double scopeFov = -1;       // < 0 = leave (retail 65)
     double splitscreenFov = -1; // < 0 = leave (retail 0.7)
+    double fovFactor = 1;       // multiplier on the gameplay-mode FOV, live
 };
 Config g_cfg;
 
@@ -181,6 +185,74 @@ bool InstallDispersionHooks() {
                 g_hudScale);
     }
     return true;
+}
+
+// =============================================================================================
+// [FOV] FOVFactor: camera mode step hook
+// =============================================================================================
+constexpr DWORD FN_CameraStep = 0x005B32D0;  // void __thiscall(camera)
+constexpr DWORD CAM_Mode = 0x28;             // mode entity
+constexpr DWORD CAM_Fov = 0x2C;              // float, degrees (16:9 horizontal)
+constexpr DWORD VF_ModeId = 0xB0;
+constexpr DWORD VF_ModeType = 0xB4;          // 2 = gameplay
+
+// Mode ids (exe id -> name switch 0x5A1A9E) whose FOV is [Default]'s, or a share of it, in the
+// retail ConvictionCamera.ini, minus _Zoom/_Scope/_Execute and scripted / close-up modes.
+// notes\sights-accuracy-fov.md has the names and how the list was derived.
+const unsigned char kFovModes[] = {2,   5,   6,   9,   12,  13,  14,  15,  16,  17,  18,  19,  20,  22,
+                                   24,  26,  28,  29,  30,  34,  35,  39,  41,  43,  47,  51,  53,  55,
+                                   57,  62,  67,  72,  77,  82,  87,  92,  97,  102, 107, 112, 117, 118,
+                                   124, 132, 137, 138, 139, 214, 217, 220, 223, 226, 229};
+bool g_fovMode[256];
+volatile float g_fovFactor = 1.0f;
+
+using CamStepFn = void(__fastcall*)(void* cam, void* edx);
+CamStepFn g_origCamStep = nullptr;
+using IntVfFn = int(__fastcall*)(void* self, void* edx);
+
+void ScaleFov(BYTE* cam, float k) {
+    __try {
+        void* mode = *reinterpret_cast<void**>(cam + CAM_Mode);
+        if (!mode) return;
+        void** vt = *reinterpret_cast<void***>(mode);
+        if (reinterpret_cast<IntVfFn>(vt[VF_ModeType / 4])(mode, nullptr) != 2) return;
+        unsigned id = (unsigned)reinterpret_cast<IntVfFn>(vt[VF_ModeId / 4])(mode, nullptr);
+        if (id >= 256 || !g_fovMode[id]) return;
+        float& fov = *reinterpret_cast<float*>(cam + CAM_Fov);
+        float v = fov * k;
+        fov = v < 1.0f ? 1.0f : (v > 150.0f ? 150.0f : v);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+}
+
+// The original writes camera+0x2C fresh on every step, so scaling it afterwards never compounds.
+void __fastcall Hook_CameraStep(void* cam, void* edx) {
+    g_origCamStep(cam, edx);
+    float k = g_fovFactor;
+    if (k != 1.0f && cam) ScaleFov(static_cast<BYTE*>(cam), k);
+}
+
+bool InstallFovHook() {
+    for (unsigned char id : kFovModes) g_fovMode[id] = true;
+    BYTE* at = reinterpret_cast<BYTE*>(FN_CameraStep);
+    if (at[0] == 0xE9) {
+        g_origCamStep = reinterpret_cast<CamStepFn>(CallTarget(FN_CameraStep));
+        Log("Camera step already hooked (-> %p); chaining", (void*)g_origCamStep);
+    } else {
+        // push ebp; mov ebp,esp; sub esp,1Ch (6 bytes, position independent) | ... call [eax+0B4h]; cmp eax,1
+        if (!CheckBytes(FN_CameraStep, "55 8B EC 83 EC 1C 53 8B D9 8B 4B 28 8B 01 FF 90 B4 00 00 00 83 F8 01")) {
+            Log("Camera step at %08lX has unexpected bytes; FOVFactor disabled", FN_CameraStep);
+            return false;
+        }
+        g_origCamStep = reinterpret_cast<CamStepFn>(MakeTrampoline(FN_CameraStep, 6));
+        if (!g_origCamStep) return false;
+    }
+    return WriteJmp(FN_CameraStep, &Hook_CameraStep);
+}
+
+double ReadFovFactor() {
+    double f = ReadNum("FOV", "FOVFactor", 1);
+    return f < 0.5 ? 0.5 : (f > 2 ? 2 : f);
 }
 
 // =============================================================================================
@@ -495,6 +567,8 @@ void LoadConfig() {
     if (c.scopeFov > 170) c.scopeFov = 170;
     c.splitscreenFov = ReadNum("FOV", "SplitscreenFOVMultiplier", -1);
     if (c.splitscreenFov > 3) c.splitscreenFov = 3;
+    c.fovFactor = ReadFovFactor();
+    g_fovFactor = (float)c.fovFactor;
 
     UpdateScales();
     BuildEdits();
@@ -504,14 +578,17 @@ void LoadConfig() {
 
 // Re-reads this mod's INI and applies every setting that can change while the game runs.
 // Called by Conviction.Sync on the game thread, outside a running co-op match. Returns 1.
-// Only Accuracy and ReticleBloom can change: the INI edits (PelletSpread, [FOV], the other reticle
-// keys) go into the game's INIs when it reads them, once at startup.
+// Only Accuracy, ReticleBloom and FOVFactor can change: the INI edits (PelletSpread, the other [FOV]
+// and reticle keys) go into the game's INIs when it reads them, once at startup.
 extern "C" __declspec(dllexport) int __cdecl ConvictionReload() {
     g_cfg.accuracy = ReadAccuracy();
     g_cfg.reticleBloom = ReadBloom();
+    g_cfg.fovFactor = ReadFovFactor();
+    g_fovFactor = (float)g_cfg.fovFactor;
     UpdateScales();
-    Log("Settings reloaded (Conviction.Sync): Accuracy=%.1f%% (player spread x%.3f) ReticleBloom=%.1f (x%.3f)",
-        g_cfg.accuracy, g_spreadScale, g_cfg.reticleBloom, g_hudScale);
+    Log("Settings reloaded (Conviction.Sync): Accuracy=%.1f%% (player spread x%.3f) ReticleBloom=%.1f (x%.3f) "
+        "FOVFactor=%.2f",
+        g_cfg.accuracy, g_spreadScale, g_cfg.reticleBloom, g_hudScale, g_cfg.fovFactor);
     double pellet = ReadNum("Accuracy", "PelletSpread", 0);
     if (pellet != g_cfg.pelletSpread)
         Log("PelletSpread=%.1f differs from the startup value %.1f; it takes effect after a restart", pellet,
@@ -538,6 +615,8 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     }
 
     if (!InstallDispersionHooks()) Log("Dispersion hooks not installed");
+    // Always installed (factor 1 changes nothing), so FOVFactor applies live.
+    if (InstallFovHook()) Log("[FOV] camera step hooked; FOVFactor=%.2f", g_cfg.fovFactor);
 
     if (g_numEdits) {
         for (int i = 0; i < g_numEdits; ++i) {
