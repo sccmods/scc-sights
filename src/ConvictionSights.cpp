@@ -26,10 +26,9 @@
 //   = mode id) is a gameplay mode (type 2) in kFovModes. View only, not sim input.
 //
 // INI keys are changed as the game reads the file: a chained hook on FConfigFile::Read (0x43E7B0),
-// the same mechanism as ConvictionINI and ConvictionMaxQuality (notes\ini-overrides.md). Values
-// are computed from the RETAIL Conviction.umd values, so the result is the same whatever the UMD
-// holds. This plugin sorts after ConvictionINI_* and ConvictionMaxQuality, so its hook runs
-// outermost and its values win.
+// notes\ini-overrides.md. Values are computed from the RETAIL Conviction.umd values, so the result
+// is the same whatever the UMD holds. Hooks on it chain; the last one loaded runs outermost, so its
+// values win on a key two hooks set.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
