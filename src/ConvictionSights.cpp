@@ -177,7 +177,7 @@ bool InstallDispersionHooks() {
         Log("[Accuracy] Accuracy=%.1f%%: player spread x%.3f (fire and reticle)", g_cfg.accuracy, g_spreadScale);
     }
     if (hudOk) {
-        int rel = reinterpret_cast<int>(&Hook_HudDispersion) - (int)(CALL_HudDispersion + 5);
+        DWORD rel = reinterpret_cast<DWORD>(&Hook_HudDispersion) - static_cast<DWORD>(CALL_HudDispersion + 5);
         if (!WriteCode(CALL_HudDispersion + 1, &rel, 4)) return false;
         g_hudHooked = true;
         if (g_cfg.reticleBloom >= 0)
