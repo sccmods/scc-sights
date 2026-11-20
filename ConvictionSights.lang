@@ -1,0 +1,436 @@
+# ConvictionSights: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=AIM & FOV
+fr=VISÉE & FOV
+it=MIRA E FOV
+de=ZIELEN & FOV
+es=PUNTERÍA Y FOV
+nb=SIKTE OG FOV
+nl=RICHTEN & FOV
+sv=SIKTE & FOV
+da=SIGTE & FOV
+ru=ПРИЦЕЛ И FOV
+uk=ПРИЦІЛ І FOV
+zh=瞄准与视野
+ar=التصويب والرؤية
+
+en=Accuracy, crosshair and field of view.
+fr=Précision, réticule et champ de vision.
+it=Precisione, mirino e campo visivo.
+de=Genauigkeit, Fadenkreuz und Sichtfeld.
+es=Precisión, punto de mira y campo de visión.
+nb=Treffsikkerhet, trådkors og synsfelt.
+nl=Nauwkeurigheid, richtkruis en gezichtsveld.
+sv=Träffsäkerhet, hårkors och synfält.
+da=Præcision, sigtekorn og synsfelt.
+ru=Точность, прицел и поле зрения.
+uk=Точність, приціл і поле зору.
+zh=精度、准星与视野。
+ar=الدقة وعلامة التصويب ومجال الرؤية.
+
+en=PRECISE
+fr=PRÉCIS
+it=PRECISO
+de=PRÄZISE
+es=PRECISO
+nb=PRESIS
+nl=PRECIES
+sv=PRECIS
+da=PRÆCIS
+ru=ТОЧНЫЙ
+uk=ТОЧНИЙ
+zh=精准
+ar=دقيق
+
+en=Every bullet hits the crosshair.
+fr=Chaque balle touche le centre du réticule.
+it=Ogni proiettile va dove punta il mirino.
+de=Jede Kugel trifft ins Fadenkreuz.
+es=Cada bala da en el punto de mira.
+nb=Hver kule treffer trådkorset.
+nl=Elke kogel raakt het richtkruis.
+sv=Varje kula träffar hårkorset.
+da=Hver kugle rammer sigtekornet.
+ru=Каждая пуля летит точно в прицел.
+uk=Кожна куля летить точно в приціл.
+zh=每发子弹都命中准星处。
+ar=كل رصاصة تصيب علامة التصويب.
+
+en=REALISTIC
+fr=RÉALISTE
+it=REALISTICO
+de=REALISTISCH
+es=REALISTA
+nb=REALISTISK
+nl=REALISTISCH
+sv=REALISTISK
+da=REALISTISK
+ru=РЕАЛИЗМ
+uk=РЕАЛІЗМ
+zh=写实
+ar=واقعي
+
+en=Some spread, tighter shotguns, no zoom.
+fr=Un peu de dispersion, fusils à pompe plus groupés, sans zoom.
+it=Un po' di dispersione, rosata dei fucili a pompa più stretta, niente zoom.
+de=Etwas Streuung, engere Schrotflinten, kein Zoom.
+es=Algo de dispersión, escopetas más concentradas, sin zoom.
+nb=Litt spredning, strammere hagler, ingen zoom.
+nl=Wat spreiding, strakkere shotguns, geen zoom.
+sv=Viss spridning, tätare hagelgevär, ingen zoom.
+da=Lidt spredning, strammere haglgeværer, ingen zoom.
+ru=Небольшой разброс, кучнее дробовики, без приближения.
+uk=Трохи розкиду, кучніші дробовики, без наближення.
+zh=少量散布，霰弹枪更集中，无缩放。
+ar=بعض التشتت، وبنادق خرطوش أضيق، بلا تكبير.
+
+en=ORIGINAL
+fr=ORIGINAL
+it=ORIGINALE
+de=ORIGINAL
+es=ORIGINAL
+nb=ORIGINAL
+nl=ORIGINEEL
+sv=ORIGINAL
+da=ORIGINAL
+ru=ОРИГИНАЛ
+uk=ОРИГІНАЛ
+zh=原版
+ar=الأصلي
+
+en=The game's own spread and zoom.
+fr=Dispersion et zoom d'origine du jeu.
+it=Dispersione e zoom originali del gioco.
+de=Streuung und Zoom des Spiels.
+es=La dispersión y el zoom originales del juego.
+nb=Spillets egen spredning og zoom.
+nl=De eigen spreiding en zoom van de game.
+sv=Spelets egen spridning och zoom.
+da=Spillets egen spredning og zoom.
+ru=Разброс и приближение как в игре.
+uk=Оригінальні розкид і наближення гри.
+zh=游戏原版的散布和缩放。
+ar=تشتت اللعبة وتكبيرها الأصليان.
+
+en=ACCURACY
+fr=PRÉCISION
+it=PRECISIONE
+de=GENAUIGKEIT
+es=PRECISIÓN
+nb=TREFFSIKKERHET
+nl=NAUWKEURIGHEID
+sv=TRÄFFSÄKERHET
+da=PRÆCISION
+ru=ТОЧНОСТЬ
+uk=ТОЧНІСТЬ
+zh=精度
+ar=الدقة
+
+en=100 = every bullet hits the crosshair. 0 = normal spread.
+fr=100 = chaque balle touche le centre du réticule. 0 = dispersion normale.
+it=100 = ogni proiettile va dove punta il mirino. 0 = dispersione normale.
+de=100 = jede Kugel trifft ins Fadenkreuz. 0 = normale Streuung.
+es=100 = cada bala da en el punto de mira. 0 = dispersión normal.
+nb=100 = hver kule treffer trådkorset. 0 = normal spredning.
+nl=100 = elke kogel raakt het richtkruis. 0 = normale spreiding.
+sv=100 = varje kula träffar hårkorset. 0 = normal spridning.
+da=100 = hver kugle rammer sigtekornet. 0 = normal spredning.
+ru=100 = каждая пуля летит в прицел. 0 = обычный разброс.
+uk=100 = кожна куля летить у приціл. 0 = звичайний розкид.
+zh=100 = 每发子弹都命中准星处。0 = 正常散布。
+ar=100 = كل رصاصة تصيب علامة التصويب. 0 = تشتت عادي.
+
+en=SHOTGUN SPREAD
+fr=DISPERSION FUSIL À POMPE
+it=ROSATA FUCILE A POMPA
+de=SCHROTSTREUUNG
+es=DISPERSIÓN DE ESCOPETA
+nb=HAGLESPREDNING
+nl=SPREIDING SHOTGUN
+sv=HAGELSPRIDNING
+da=HAGLSPREDNING
+ru=РАЗБРОС ДРОБОВИКА
+uk=РОЗКИД ДРОБОВИКА
+zh=霰弹枪散布
+ar=تشتت الخرطوش
+
+en=Shotgun spread. 0 = tight, 100 = normal. -1 = leave.
+fr=Dispersion du fusil à pompe. 0 = serrée, 100 = normale. -1 = inchangée.
+it=Rosata del fucile a pompa. 0 = stretta, 100 = normale. -1 = invariata.
+de=Streuung der Schrotflinten. 0 = eng, 100 = normal. -1 = unverändert.
+es=Dispersión de la escopeta. 0 = concentrada, 100 = normal. -1 = sin cambios.
+nb=Haglespredning. 0 = stram, 100 = normal. -1 = ikke endre.
+nl=Spreiding van shotguns. 0 = strak, 100 = normaal. -1 = ongewijzigd.
+sv=Hagelgevärets spridning. 0 = tät, 100 = normal. -1 = lämna orörd.
+da=Haglgeværets spredning. 0 = stram, 100 = normal. -1 = uændret.
+ru=Разброс дробовика. 0 = кучно, 100 = обычно. -1 = не менять.
+uk=Розкид дробовика. 0 = кучний, 100 = звичайний. -1 = не змінювати.
+zh=霰弹枪散布。0 = 集中，100 = 正常。-1 = 不变。
+ar=تشتت بندقية الخرطوش. 0 = ضيق، 100 = عادي. -1 = دون تغيير.
+
+en=CROSSHAIR SPREAD
+fr=OUVERTURE DU RÉTICULE
+it=APERTURA MIRINO
+de=FADENKREUZ-STREUUNG
+es=APERTURA DEL PUNTO DE MIRA
+nb=TRÅDKORSSPREDNING
+nl=SPREIDING RICHTKRUIS
+sv=HÅRKORSETS SPRIDNING
+da=SIGTEKORNSSPREDNING
+ru=РАСХОЖДЕНИЕ ПРИЦЕЛА
+uk=РОЗХОДЖЕННЯ ПРИЦІЛУ
+zh=准星扩散
+ar=اتساع علامة التصويب
+
+en=How much the crosshair opens up. -1 = matches real spread.
+fr=À quel point le réticule s'ouvre. -1 = suit la dispersion réelle.
+it=Quanto si allarga il mirino. -1 = segue la dispersione reale.
+de=Wie weit sich das Fadenkreuz öffnet. -1 = passt zur echten Streuung.
+es=Cuánto se abre el punto de mira. -1 = igual a la dispersión real.
+nb=Hvor mye trådkorset åpner seg. -1 = følger ekte spredning.
+nl=Hoe ver het richtkruis opengaat. -1 = volgt de echte spreiding.
+sv=Hur mycket hårkorset vidgas. -1 = följer verklig spridning.
+da=Hvor meget sigtekornet åbner sig. -1 = følger den reelle spredning.
+ru=Насколько расходится прицел. -1 = по реальному разбросу.
+uk=Наскільки розходиться приціл. -1 = за справжнім розкидом.
+zh=准星张开的程度。-1 = 与实际散布一致。
+ar=مقدار اتساع علامة التصويب. -1 = يطابق التشتت الحقيقي.
+
+en=CROSSHAIR X
+fr=RÉTICULE X
+it=MIRINO X
+de=FADENKREUZ X
+es=PUNTO DE MIRA X
+nb=TRÅDKORS X
+nl=RICHTKRUIS X
+sv=HÅRKORS X
+da=SIGTEKORN X
+ru=ПРИЦЕЛ X
+uk=ПРИЦІЛ X
+zh=准星 X
+ar=علامة التصويب X
+
+en=Moves the crosshair left or right.
+fr=Déplace le réticule à gauche ou à droite.
+it=Sposta il mirino a sinistra o a destra.
+de=Verschiebt das Fadenkreuz nach links oder rechts.
+es=Mueve el punto de mira a izquierda o derecha.
+nb=Flytter trådkorset til venstre eller høyre.
+nl=Verplaatst het richtkruis naar links of rechts.
+sv=Flyttar hårkorset åt vänster eller höger.
+da=Flytter sigtekornet til venstre eller højre.
+ru=Сдвигает прицел влево или вправо.
+uk=Зсуває приціл ліворуч чи праворуч.
+zh=左右移动准星。
+ar=يحرك علامة التصويب يسارا أو يمينا.
+
+en=CROSSHAIR Y
+fr=RÉTICULE Y
+it=MIRINO Y
+de=FADENKREUZ Y
+es=PUNTO DE MIRA Y
+nb=TRÅDKORS Y
+nl=RICHTKRUIS Y
+sv=HÅRKORS Y
+da=SIGTEKORN Y
+ru=ПРИЦЕЛ Y
+uk=ПРИЦІЛ Y
+zh=准星 Y
+ar=علامة التصويب Y
+
+en=Moves the crosshair up or down.
+fr=Déplace le réticule vers le haut ou le bas.
+it=Sposta il mirino in alto o in basso.
+de=Verschiebt das Fadenkreuz nach oben oder unten.
+es=Mueve el punto de mira arriba o abajo.
+nb=Flytter trådkorset opp eller ned.
+nl=Verplaatst het richtkruis omhoog of omlaag.
+sv=Flyttar hårkorset upp eller ner.
+da=Flytter sigtekornet op eller ned.
+ru=Сдвигает прицел вверх или вниз.
+uk=Зсуває приціл вгору чи вниз.
+zh=上下移动准星。
+ar=يحرك علامة التصويب لأعلى أو لأسفل.
+
+en=HIDE CROSSHAIR
+fr=MASQUER LE RÉTICULE
+it=NASCONDI MIRINO
+de=FADENKREUZ AUSBLENDEN
+es=OCULTAR PUNTO DE MIRA
+nb=SKJUL TRÅDKORS
+nl=RICHTKRUIS VERBERGEN
+sv=DÖLJ HÅRKORS
+da=SKJUL SIGTEKORN
+ru=СКРЫТЬ ПРИЦЕЛ
+uk=СХОВАТИ ПРИЦІЛ
+zh=隐藏准星
+ar=إخفاء علامة التصويب
+
+en=No crosshair (scopes and gadgets keep theirs).
+fr=Pas de réticule (lunettes et gadgets gardent le leur).
+it=Niente mirino (ottiche e gadget mantengono il proprio).
+de=Kein Fadenkreuz (Zielfernrohre und Hilfsmittel behalten ihres).
+es=Sin punto de mira (las miras telescópicas y los dispositivos mantienen el suyo).
+nb=Ikke noe trådkors (kikkertsikter og dingser beholder sine).
+nl=Geen richtkruis (vizieren en gadgets houden het hunne).
+sv=Inget hårkors (kikarsikten och prylar behåller sina).
+da=Intet sigtekorn (kikkertsigter og gadgets beholder deres).
+ru=Без прицела (у оптики и гаджетов свой остается).
+uk=Без прицілу (оптика й гаджети зберігають свої).
+zh=不显示准星（瞄准镜和道具保留各自的准星）。
+ar=بلا علامة تصويب (تحتفظ المناظير والأدوات بعلاماتها).
+
+en=FIELD OF VIEW
+fr=CHAMP DE VISION
+it=CAMPO VISIVO
+de=SICHTFELD
+es=CAMPO DE VISIÓN
+nb=SYNSFELT
+nl=GEZICHTSVELD
+sv=SYNFÄLT
+da=SYNSFELT
+ru=ПОЛЕ ЗРЕНИЯ
+uk=ПОЛЕ ЗОРУ
+zh=视野
+ar=مجال الرؤية
+
+en=How wide you see. Normal is 90. -1 = leave.
+fr=Largeur de vision. Normal : 90. -1 = inchangé.
+it=Ampiezza della visuale. Normale: 90. -1 = invariato.
+de=Wie weit du siehst. Normal ist 90. -1 = unverändert.
+es=Amplitud de la vista. Lo normal es 90. -1 = sin cambios.
+nb=Hvor bredt du ser. Normalt er 90. -1 = ikke endre.
+nl=Hoe breed je ziet. Normaal is 90. -1 = ongewijzigd.
+sv=Hur brett du ser. Normalt är 90. -1 = lämna orört.
+da=Hvor bredt du ser. Standard er 90. -1 = uændret.
+ru=Ширина обзора. Обычно 90. -1 = не менять.
+uk=Ширина огляду. Типово 90. -1 = не змінювати.
+zh=视野宽度。正常为 90。-1 = 不变。
+ar=مدى اتساع رؤيتك. القيمة العادية 90. -1 = دون تغيير.
+
+en=FOV MULTIPLIER
+fr=MULTIPLICATEUR DE FOV
+it=MOLTIPLICATORE FOV
+de=FOV-FAKTOR
+es=MULTIPLICADOR DE FOV
+nb=FOV-MULTIPLIKATOR
+nl=FOV-VERMENIGVULDIGER
+sv=FOV-MULTIPLIKATOR
+da=FOV-MULTIPLIKATOR
+ru=МНОЖИТЕЛЬ FOV
+uk=МНОЖНИК FOV
+zh=FOV 倍率
+ar=مضاعف مجال الرؤية
+
+en=Widens the normal view. 1 = off. Aiming and cutscenes keep theirs.
+fr=Élargit la vue normale. 1 = désactivé. La visée et les cinématiques gardent la leur.
+it=Allarga la visuale normale. 1 = disattivato. Mira e filmati mantengono la propria.
+de=Weitet die normale Sicht. 1 = aus. Zielen und Zwischensequenzen behalten ihres.
+es=Amplía la vista normal. 1 = desactivado. Apuntar y las cinemáticas mantienen el suyo.
+nb=Utvider vanlig synsfelt. 1 = av. Sikting og mellomsekvenser beholder sine.
+nl=Verbreedt het normale beeld. 1 = uit. Richten en tussenfilmpjes houden het hunne.
+sv=Vidgar den normala vyn. 1 = av. Siktning och mellansekvenser behåller sina.
+da=Udvider det normale synsfelt. 1 = fra. Sigte og mellemsekvenser beholder deres.
+ru=Расширяет обычный обзор. 1 = выкл. Прицеливание и ролики не меняются.
+uk=Розширює звичайний огляд. 1 = вимкнено. Прицілювання й заставки зберігають свій.
+zh=拓宽常规视野。1 = 关闭。瞄准和过场保持原样。
+ar=يوسع الرؤية العادية. 1 = متوقف. التصويب والمشاهد السينمائية تحتفظ بقيمها.
+
+en=AIM ZOOM
+fr=ZOOM DE VISÉE
+it=ZOOM MIRA
+de=ZIELZOOM
+es=ZOOM AL APUNTAR
+nb=SIKTEZOOM
+nl=ZOOM BIJ RICHTEN
+sv=SIKTESZOOM
+da=SIGTEZOOM
+ru=ЗУМ ПРИЦЕЛИВАНИЯ
+uk=НАБЛИЖЕННЯ ПРИЦІЛУ
+zh=瞄准缩放
+ar=تكبير التصويب
+
+en=NO ZOOM
+fr=SANS ZOOM
+it=NIENTE ZOOM
+de=KEIN ZOOM
+es=SIN ZOOM
+nb=INGEN ZOOM
+nl=GEEN ZOOM
+sv=INGEN ZOOM
+da=INGEN ZOOM
+ru=БЕЗ ЗУМА
+uk=БЕЗ НАБЛИЖЕННЯ
+zh=无缩放
+ar=بلا تكبير
+
+en=How much the view zooms when aiming. 100 = normal.
+fr=Zoom de la vue en visant. 100 = normal.
+it=Quanto zooma la visuale quando miri. 100 = normale.
+de=Wie stark die Sicht beim Zielen zoomt. 100 = normal.
+es=Cuánto se acerca la vista al apuntar. 100 = normal.
+nb=Hvor mye bildet zoomer ved sikting. 100 = normalt.
+nl=Hoeveel het beeld inzoomt bij richten. 100 = normaal.
+sv=Hur mycket vyn zoomar vid siktning. 100 = normalt.
+da=Hvor meget billedet zoomer, når du sigter. 100 = normal.
+ru=Насколько приближается вид при прицеливании. 100 = обычно.
+uk=Наскільки наближується огляд під час прицілювання. 100 = типово.
+zh=瞄准时画面的缩放程度。100 = 正常。
+ar=مقدار تكبير الرؤية عند التصويب. 100 = عادي.
+
+en=SCOPE FOV
+fr=FOV DE LUNETTE
+it=FOV OTTICA
+de=ZIELFERNROHR-FOV
+es=FOV DE MIRA
+nb=KIKKERTSIKTE-FOV
+nl=FOV VIZIER
+sv=KIKARSIKTETS FOV
+da=KIKKERTSIGTE-FOV
+ru=FOV ОПТИКИ
+uk=FOV ОПТИКИ
+zh=瞄准镜 FOV
+ar=رؤية المنظار
+
+en=How wide you see through a scope. Normal is 65.
+fr=Largeur de vision dans une lunette. Normal : 65.
+it=Ampiezza della visuale in un'ottica. Normale: 65.
+de=Wie weit du durch ein Zielfernrohr siehst. Normal ist 65.
+es=Amplitud de la vista a través de una mira telescópica. Lo normal es 65.
+nb=Hvor bredt du ser gjennom et kikkertsikte. Normalt er 65.
+nl=Hoe breed je door een vizier ziet. Normaal is 65.
+sv=Hur brett du ser genom ett kikarsikte. Normalt är 65.
+da=Hvor bredt du ser gennem et kikkertsigte. Standard er 65.
+ru=Ширина обзора в оптический прицел. Обычно 65.
+uk=Ширина огляду в оптику. Типово 65.
+zh=透过瞄准镜的视野宽度。正常为 65。
+ar=مدى اتساع الرؤية عبر المنظار. القيمة العادية 65.
+
+en=SPLIT-SCREEN FOV
+fr=FOV ÉCRAN PARTAGÉ
+it=FOV SCHERMO CONDIVISO
+de=SPLITSCREEN-FOV
+es=FOV EN PANTALLA DIVIDIDA
+nb=FOV I DELT SKJERM
+nl=FOV GEDEELD SCHERM
+sv=FOV I DELAD SKÄRM
+da=FOV I DELT SKÆRM
+ru=FOV РАЗДЕЛЕННОГО ЭКРАНА
+uk=FOV РОЗДІЛЕНОГО ЕКРАНА
+zh=分屏 FOV
+ar=رؤية الشاشة المقسمة
+
+en=View width in split screen. Normal is 0.7.
+fr=Largeur de vue en écran partagé. Normal : 0.7.
+it=Ampiezza della visuale a schermo condiviso. Normale: 0.7.
+de=Sichtbreite im Splitscreen. Normal ist 0.7.
+es=Amplitud de la vista en pantalla dividida. Lo normal es 0.7.
+nb=Synsfeltbredde i delt skjerm. Normalt er 0.7.
+nl=Beeldbreedte bij gedeeld scherm. Normaal is 0.7.
+sv=Vybredd i delad skärm. Normalt är 0.7.
+da=Synsbredde i delt skærm. Standard er 0.7.
+ru=Ширина обзора на разделенном экране. Обычно 0.7.
+uk=Ширина огляду на розділеному екрані. Типово 0.7.
+zh=分屏时的视野宽度。正常为 0.7。
+ar=عرض الرؤية في الشاشة المقسمة. القيمة العادية 0.7.
