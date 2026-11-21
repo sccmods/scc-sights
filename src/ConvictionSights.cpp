@@ -1,4 +1,5 @@
-// ConvictionSights - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, 32-bit).
+// ConvictionSights - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, 32-bit; Conviction_game.exe
+// retail 1.04 and the Ubisoft Connect 2015 build, addresses in comments are retail).
 // Field of view, the reticle and weapon accuracy, all configured in ConvictionSights.ini.
 //
 // [Accuracy] - one accuracy value for every player weapon.
@@ -110,10 +111,11 @@ float g_hudScale = 1.0f;     // multiplier on the unscaled value for the reticle
 // =============================================================================================
 // [Accuracy]: GetCurrentDispersion hook
 // =============================================================================================
-constexpr DWORD FN_GetCurrentDispersion = 0x0053DFBA;  // float __thiscall(weapon)
-constexpr DWORD FN_GetCurrentDispersionCont = 0x0053DFC0;
-constexpr DWORD CALL_HudDispersion = 0x00DB71BC;       // E8 -> 0x53DFBA in the HUD reticle update
-const DWORD kFireCalls[] = {0x0053FA84, 0x0053FE73};   // E8 -> 0x53DFBA in the two fire paths
+// Addresses: scc::VA(retail 1.04, Ubisoft Connect 2015), 0 on any other build.
+const DWORD FN_GetCurrentDispersion = scc::VA(0x0053DFBA, 0x0053E6E9);  // float __thiscall(weapon)
+const DWORD CALL_HudDispersion = scc::VA(0x00DB71BC, 0x00DB70D9);       // E8 -> 0x53DFBA in the HUD reticle update
+const DWORD kFireCalls[] = {scc::VA(0x0053FA84, 0x00540193),            // E8 -> 0x53DFBA in the two fire paths
+                            scc::VA(0x0053FE73, 0x00540582)};
 
 using DispFn = float(__fastcall*)(void* weapon);
 DispFn g_origDisp = nullptr;
@@ -189,7 +191,7 @@ bool InstallDispersionHooks() {
 // =============================================================================================
 // [FOV] FOVFactor: camera mode step hook
 // =============================================================================================
-constexpr DWORD FN_CameraStep = 0x005B32D0;  // void __thiscall(camera)
+const DWORD FN_CameraStep = scc::VA(0x005B32D0, 0x005B3484);  // void __thiscall(camera)
 constexpr DWORD CAM_Mode = 0x28;             // mode entity
 constexpr DWORD CAM_Fov = 0x2C;              // float, degrees (16:9 horizontal)
 constexpr DWORD VF_ModeId = 0xB0;
@@ -257,11 +259,13 @@ double ReadFovFactor() {
 // =============================================================================================
 // INI edits, applied when the game reads the INI (FConfigFile::Read hook)
 // =============================================================================================
-constexpr DWORD FN_ConfigFileRead = 0x0043E7B0;  // void __thiscall(FConfigFile*, const char* name, FFileManager*)
-constexpr DWORD FN_MapFind = 0x0043DD0E;         // FConfigFile* __thiscall(TMap<FString,FConfigFile>*, FString*)
-constexpr DWORD VA_GConfig = 0x013A0FE0;
-constexpr DWORD VA_GConfig2 = 0x013A0FE4;
-constexpr DWORD VT_ConfigCacheIni = 0x00F40534;  // TConfigCacheIni<char>
+const DWORD FN_ConfigFileRead = scc::VA(0x0043E7B0, 0x0043F072);  // void __thiscall(FConfigFile*, const char* name, FFileManager*)
+const DWORD FN_MapFind = scc::VA(0x0043DD0E, 0x0043E85B);         // FConfigFile* __thiscall(TMap<FString,FConfigFile>*, FString*)
+const DWORD VA_GConfig = scc::VA(0x013A0FE0, 0x013A20A0);
+const DWORD VA_GConfig2 = scc::VA(0x013A0FE4, 0x013A20A4);
+const DWORD VT_ConfigCacheIni = scc::VA(0x00F40534, 0x00F40574);  // TConfigCacheIni<char>
+const DWORD FN_GetSectionPrivate = scc::VA(0x0043EFCC, 0x0043F86F);  // its vtable +0x28
+const DWORD FN_SetString = scc::VA(0x0043F0B1, 0x0043F954);          // its vtable +0x3C
 constexpr DWORD CFG_Files = 0x4;
 constexpr DWORD FILE_Dirty = 0x18;
 constexpr DWORD PAIR_Size = 0x34;
@@ -516,10 +520,16 @@ bool InstallReadHook() {
 bool CheckConfigCode() {
     const DWORD* vt = reinterpret_cast<const DWORD*>(VT_ConfigCacheIni);
     __try {
-        if (vt[VF_GetSectionPrivate / 4] != 0x0043EFCC || vt[VF_SetString / 4] != 0x0043F0B1) return false;
+        if (vt[VF_GetSectionPrivate / 4] != FN_GetSectionPrivate || vt[VF_SetString / 4] != FN_SetString) return false;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         return false;
     }
+    if (scc::GameBuild() == scc::BUILD_UBI2015)
+        return CheckBytes(FN_MapFind, "53 56 8B D9 8B 73") &&
+               CheckBytes(0x0043F48F, "8D 7E 04 50 8B CF E8 C1 F3 FF FF") &&  // Find: map at cache+4, MapFind
+               CheckBytes(0x0043F537, "E8 36 FB FF FF") &&                     // Find calls Read
+               CheckBytes(0x0043F2FD, "C2 08 00") &&                           // Read: ret 8
+               CheckBytes(0x00445E0C, "A3 A0 20 3A 01");                       // GConfig store
     return CheckBytes(FN_MapFind, "53 56 8B D9 8B 73") &&
            CheckBytes(0x0043EBEC, "8D 7E 04 50 8B CF E8 17 F1 FF FF") &&  // Find: map at cache+4, MapFind
            CheckBytes(0x0043EC94, "E8 17 FB FF FF") &&                     // Find calls Read
@@ -612,6 +622,11 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         Log("Not Conviction_game.exe at 0x400000; nothing installed");
         return TRUE;
     }
+    if (scc::GameBuild() == scc::BUILD_UNKNOWN) {
+        Log("Conviction_game.exe build not known (neither retail 1.04 nor Ubisoft Connect 2015); nothing installed");
+        return TRUE;
+    }
+    Log("Game build: %s", scc::BuildName(scc::GameBuild()));
 
     if (!InstallDispersionHooks()) Log("Dispersion hooks not installed");
     // Always installed (factor 1 changes nothing), so FOVFactor applies live.
