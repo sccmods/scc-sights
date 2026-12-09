@@ -538,7 +538,7 @@ bool CheckConfigCode() {
 }
 
 double ReadAccuracy() {
-    double a = ReadNum("Accuracy", "Accuracy", 100);
+    double a = ReadNum("Accuracy", "Accuracy", 50);
     if (a > 100) a = 100;
     if (a < -900) a = -900;
     return a;
@@ -559,7 +559,7 @@ void LoadConfig() {
     snprintf(g_ini, sizeof(g_ini), "%s\\ConvictionSights.ini", g_dir);
     Config& c = g_cfg;
     c.accuracy = ReadAccuracy();
-    c.pelletSpread = ReadNum("Accuracy", "PelletSpread", 0);
+    c.pelletSpread = ReadNum("Accuracy", "PelletSpread", 40);
     if (c.pelletSpread > 1000) c.pelletSpread = 1000;
     c.reticleBloom = ReadBloom();
     // blank = leave (-1000); a number is kept inside the screen area the camera INI allows
@@ -598,7 +598,7 @@ extern "C" __declspec(dllexport) int __cdecl ConvictionReload() {
     Log("Settings reloaded (Conviction.Sync): Accuracy=%.1f%% (player spread x%.3f) ReticleBloom=%.1f (x%.3f) "
         "FOVFactor=%.2f",
         g_cfg.accuracy, g_spreadScale, g_cfg.reticleBloom, g_hudScale, g_cfg.fovFactor);
-    double pellet = ReadNum("Accuracy", "PelletSpread", 0);
+    double pellet = ReadNum("Accuracy", "PelletSpread", 40);
     if (pellet != g_cfg.pelletSpread)
         Log("PelletSpread=%.1f differs from the startup value %.1f; it takes effect after a restart", pellet,
             g_cfg.pelletSpread);
